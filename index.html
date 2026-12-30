@@ -176,35 +176,21 @@
   .relay:not(:disabled):hover{border-color:rgba(255,255,255,.55)}
   .relay:not(:disabled):active{transform:scale(.985)}
 
-  /* ---------- Activity: kolom Waktu | Kejadian ---------- */
-  .log-head{display:none;grid-template-columns:1fr 1fr;column-gap:22px}
-  .log-head.show{display:grid}
-  .log-head .lh{display:grid;grid-template-columns:64px 1fr;gap:10px;
-    padding:0 2px 4px;border-bottom:1px solid rgba(255,255,255,.28);
-    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  /* ---------- Aktivitas: selalu tampil, 2 baris x 4 kolom ---------- */
   .log{list-style:none;margin:0;padding:0;display:grid;
-    grid-template-columns:1fr 1fr;column-gap:22px}
-  .log li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;
-    padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.10);
-    font-size:12px;line-height:1.35}
-  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
-  .log li span{min-width:0;overflow-wrap:break-word}
+    grid-template-columns:repeat(4,1fr);gap:0 18px}
+  .log li{display:flex;flex-direction:column;gap:1px;min-width:0;
+    padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.10);
+    font-size:12.5px;line-height:1.35}
+  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11px;white-space:nowrap}
+  .log li span{min-width:0;overflow-wrap:break-word;font-weight:600}
   .log li.warn time{color:#ffd98a}
   .log li.err time{color:#ffb3b3}
   .log li.ok time{color:#8ff5b1}
   .empty{color:var(--faint);font-size:12.5px;margin:0}
-  @media (max-width:700px){
-    .log-head,.log{grid-template-columns:1fr}
-    .log-head .lh:last-child{display:none}
-    .log-head .lh,.log li{grid-template-columns:58px 1fr;gap:8px}
+  @media (max-width:700px) and (orientation:portrait){
+    .log{grid-template-columns:repeat(2,1fr);gap:0 14px}
   }
-
-  details.block summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;
-    font-size:14.5px;font-weight:800;min-height:30px}
-  details.block summary::-webkit-details-marker{display:none}
-  details.block summary svg{width:16px;height:16px}
-  details.block summary .chev{margin-left:auto;color:var(--faint);font-size:12px;font-weight:700}
-  details.block[open] summary{margin-bottom:8px}
   footer{margin-top:8px;padding:9px 12px;color:var(--muted);font-size:11.5px;line-height:1.5}
   footer b{color:var(--ink)}
 
@@ -254,7 +240,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.5 ringkas</b></p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.6 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -284,7 +270,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       Buka Dashboard di GitHub Pages
     </a>
-    <p class="small">Untuk memakai tampilan V2.5 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
+    <p class="small">Untuk memakai tampilan V2.6 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
       &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di Config (panelnya di bawah kartu relay).</p>
   </section>
 
@@ -348,7 +334,7 @@
       Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
       (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
       jadi tidak dipakai untuk password).
-      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.5 ringkas &middot; 31 Des 2026</b>
+      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.6 ringkas &middot; 31 Des 2026</b>
       (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
       Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
       relay, pakai tombol hijau GitHub Pages di atas.</p>
@@ -401,15 +387,11 @@
     </div>
   </section>
 
-  <details class="block glass" id="activityPanel">
-    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir<span class="chev">ketuk untuk membuka</span></summary>
-    <div class="log-head" id="logHead" aria-hidden="true">
-      <div class="lh"><span>Waktu</span><span>Kejadian</span></div>
-      <div class="lh"><span>Waktu</span><span>Kejadian</span></div>
-    </div>
+  <section class="block glass" id="activityPanel" aria-label="Aktivitas terakhir">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir</h2>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
-  </details>
+  </section>
 
   <footer class="glass">
     <b>Catatan perangkat:</b> Relay 1&ndash;6 terpasang di Wemos D1 mini (D5, D6, D7, D4, D3, D2).
@@ -464,7 +446,7 @@
     humValue:$("humValue"), humNote:$("humNote"),
     fireValue:$("fireValue"), fireNote:$("fireNote"), fireAlert:$("fireAlert"),
     activeValue:$("activeValue"), costValue:$("costValue"), costNote:$("costNote"),
-    relayGrid:$("relayGrid"), log:$("activityLog"), logEmpty:$("logEmpty"), logHead:$("logHead"),
+    relayGrid:$("relayGrid"), log:$("activityLog"), logEmpty:$("logEmpty"),
     diagLib:$("diagLib"), diagUrl:$("diagUrl"), diagUser:$("diagUser"),
     diagPw:$("diagPw"), diagStatus:$("diagStatus"), diagError:$("diagError"),
     wsTestBtn:$("wsTestBtn"), resetCfgBtn:$("resetCfgBtn"), downloadBtn:$("downloadBtn"),
@@ -549,7 +531,6 @@
     els.log.insertBefore(li, els.log.firstChild);
     while(els.log.children.length > 8) els.log.removeChild(els.log.lastChild);
     els.logEmpty.style.display = "none";
-    if(els.logHead) els.logHead.classList.add("show");
   }
 
   /* ---------------- Kartu relay ---------------- */
@@ -921,14 +902,10 @@
     if(pwt) pwt.textContent = "Lihat";
     var logEl = clone.querySelector("#activityLog");
     if(logEl) logEl.innerHTML = "";
-    var logHead = clone.querySelector("#logHead");
-    if(logHead) logHead.classList.remove("show");
     var empty = clone.querySelector("#logEmpty");
     if(empty) empty.removeAttribute("style");
     var panel = clone.querySelector("#configPanel");
     if(panel) panel.classList.remove("open");
-    var act = clone.querySelector("#activityPanel");
-    if(act) act.removeAttribute("open");
     var cbar = clone.querySelector("#connectBar");
     if(cbar) cbar.classList.remove("show");
     var banner = clone.querySelector("#launchBanner");
@@ -1198,11 +1175,6 @@
     var lb = document.getElementById("launchBanner");
     if(lb) lb.style.display = "none";
   }
-  var actPanel = document.getElementById("activityPanel");
-  if(actPanel) actPanel.addEventListener("toggle", function(){
-    var chev = actPanel.querySelector(".chev");
-    if(chev) chev.textContent = actPanel.open ? "ketuk untuk menutup" : "ketuk untuk membuka";
-  });
   loadConfig();
   buildCards();
   renderBroker();
