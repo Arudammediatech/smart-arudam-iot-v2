@@ -176,15 +176,28 @@
   .relay:not(:disabled):hover{border-color:rgba(255,255,255,.55)}
   .relay:not(:disabled):active{transform:scale(.985)}
 
-  /* ---------- Activity ---------- */
-  .log{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:220px;overflow:auto}
-  .log li{display:flex;gap:12px;align-items:baseline;padding:6px 10px;border-radius:9px;
-    background:rgba(20,18,70,.30);border:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.4}
-  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:12px;flex:0 0 auto}
-  .log li.warn{border-color:rgba(255,176,32,.55)}
-  .log li.err{border-color:rgba(255,77,77,.6)}
-  .log li.ok{border-color:rgba(46,224,111,.45)}
+  /* ---------- Activity: kolom Waktu | Kejadian ---------- */
+  .log-head{display:none;grid-template-columns:1fr 1fr;column-gap:22px}
+  .log-head.show{display:grid}
+  .log-head .lh{display:grid;grid-template-columns:64px 1fr;gap:10px;
+    padding:0 2px 4px;border-bottom:1px solid rgba(255,255,255,.28);
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .log{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:1fr 1fr;column-gap:22px}
+  .log li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;
+    padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.10);
+    font-size:12px;line-height:1.35}
+  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+  .log li span{min-width:0;overflow-wrap:break-word}
+  .log li.warn time{color:#ffd98a}
+  .log li.err time{color:#ffb3b3}
+  .log li.ok time{color:#8ff5b1}
   .empty{color:var(--faint);font-size:12.5px;margin:0}
+  @media (max-width:700px){
+    .log-head,.log{grid-template-columns:1fr}
+    .log-head .lh:last-child{display:none}
+    .log-head .lh,.log li{grid-template-columns:58px 1fr;gap:8px}
+  }
 
   details.block summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;
     font-size:14.5px;font-weight:800;min-height:30px}
@@ -241,7 +254,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.4 ringkas</b></p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.5 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -271,7 +284,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       Buka Dashboard di GitHub Pages
     </a>
-    <p class="small">Untuk memakai tampilan V2.4 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
+    <p class="small">Untuk memakai tampilan V2.5 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
       &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di Config (panelnya di bawah kartu relay).</p>
   </section>
 
@@ -335,7 +348,7 @@
       Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
       (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
       jadi tidak dipakai untuk password).
-      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.4 ringkas &middot; 31 Des 2026</b>
+      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.5 ringkas &middot; 31 Des 2026</b>
       (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
       Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
       relay, pakai tombol hijau GitHub Pages di atas.</p>
@@ -390,6 +403,10 @@
 
   <details class="block glass" id="activityPanel">
     <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir<span class="chev">ketuk untuk membuka</span></summary>
+    <div class="log-head" id="logHead" aria-hidden="true">
+      <div class="lh"><span>Waktu</span><span>Kejadian</span></div>
+      <div class="lh"><span>Waktu</span><span>Kejadian</span></div>
+    </div>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
   </details>
@@ -447,7 +464,7 @@
     humValue:$("humValue"), humNote:$("humNote"),
     fireValue:$("fireValue"), fireNote:$("fireNote"), fireAlert:$("fireAlert"),
     activeValue:$("activeValue"), costValue:$("costValue"), costNote:$("costNote"),
-    relayGrid:$("relayGrid"), log:$("activityLog"), logEmpty:$("logEmpty"),
+    relayGrid:$("relayGrid"), log:$("activityLog"), logEmpty:$("logEmpty"), logHead:$("logHead"),
     diagLib:$("diagLib"), diagUrl:$("diagUrl"), diagUser:$("diagUser"),
     diagPw:$("diagPw"), diagStatus:$("diagStatus"), diagError:$("diagError"),
     wsTestBtn:$("wsTestBtn"), resetCfgBtn:$("resetCfgBtn"), downloadBtn:$("downloadBtn"),
@@ -532,6 +549,7 @@
     els.log.insertBefore(li, els.log.firstChild);
     while(els.log.children.length > 8) els.log.removeChild(els.log.lastChild);
     els.logEmpty.style.display = "none";
+    if(els.logHead) els.logHead.classList.add("show");
   }
 
   /* ---------------- Kartu relay ---------------- */
@@ -638,12 +656,12 @@
   function sendCommand(r, target){
     if(!r.installed) return;               /* jangan publish ke channel cadangan */
     if(!client || !brokerConnected){
-      log("Perintah " + r.name + " tidak terkirim: broker belum terhubung.", "warn");
+      log(r.name + " gagal terkirim", "warn");
       return;
     }
     var topic = baseTopic() + "/Lampu " + r.ch;
     client.publish(topic, target ? "1" : "0", { qos:1, retain:false }, function(err){
-      if(err) log("Gagal mengirim perintah " + r.name + ": " + err.message, "err");
+      if(err){ diagError(err.message); log(r.name + " gagal terkirim", "err"); }
     });
     if(pending[r.ch]) clearTimeout(pending[r.ch].timer);
     pending[r.ch] = {
@@ -651,8 +669,7 @@
       timer: setTimeout(function(){
         delete pending[r.ch];
         renderRelay(r);
-        log("Tidak ada balasan status dari Wemos untuk " + r.name +
-            " dalam " + (PENDING_TIMEOUT_MS/1000) + " detik. Periksa Wemos online atau tidak.", "warn");
+        log(r.name + " tidak dibalas Wemos", "warn");
       }, PENDING_TIMEOUT_MS)
     };
     renderRelay(r);
@@ -663,13 +680,13 @@
         sendCommand(r, map[r.ch]);
       }
     });
-    log(label + " dikirim ke relay terpasang.");
+    log(label);
   }
   masterBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
       var mode = btn.getAttribute("data-master");
-      if(mode === "all-on")  applyPattern({1:true,2:true,3:true,4:true,5:true,6:true}, "Nyalakan Lampu");
-      if(mode === "all-off") applyPattern({1:false,2:false,3:false,4:false,5:false,6:false}, "Matikan Semua");
+      if(mode === "all-on")  applyPattern({1:true,2:true,3:true,4:true,5:true,6:true}, "Semua lampu ON");
+      if(mode === "all-off") applyPattern({1:false,2:false,3:false,4:false,5:false,6:false}, "Semua OFF");
       if(mode === "night")   applyPattern({1:true,2:false,3:false,4:false,5:false,6:true}, "Mode Malam");
       if(mode === "away")    applyPattern({1:true,2:false,3:false,4:false,5:false,6:false}, "Mode Pergi");
     });
@@ -696,7 +713,7 @@
   }
   function handleSuhu(payload){
     var v = parseFloat(payload);
-    if(!isFinite(v) || v < -10 || v > 60){ setSensorError(); log("Payload suhu tidak valid: " + payload, "warn"); return; }
+    if(!isFinite(v) || v < -10 || v > 60){ setSensorError(); log("Data suhu tidak valid", "warn"); return; }
     sensorError = false;
     els.tempValue.textContent = v.toLocaleString("id-ID",{maximumFractionDigits:1}) + "°C";
     els.tempNote.textContent = "Terakhir diperbarui " + timeNow();
@@ -704,7 +721,7 @@
   }
   function handleKelembapan(payload){
     var v = parseFloat(payload);
-    if(!isFinite(v) || v < 0 || v > 100){ setSensorError(); log("Payload kelembapan tidak valid: " + payload, "warn"); return; }
+    if(!isFinite(v) || v < 0 || v > 100){ setSensorError(); log("Data kelembapan tidak valid", "warn"); return; }
     sensorError = false;
     els.humValue.textContent = Math.round(v) + "%";
     els.humNote.textContent = "Terakhir diperbarui " + timeNow();
@@ -717,15 +734,15 @@
       els.fireValue.className = "value danger";
       els.fireNote.textContent = "Terdeteksi " + timeNow() + ". Segera periksa!";
       els.fireAlert.classList.add("show");
-      log("PERINGATAN API: sensor kebakaran aktif!", "err");
+      log("Peringatan api!", "err");
     }else if(["0","false","aman","safe","off"].indexOf(p) >= 0){
       els.fireValue.textContent = "Aman";
       els.fireValue.className = "value safe";
       els.fireNote.textContent = "Sensor api aktif, terakhir " + timeNow() + ".";
       els.fireAlert.classList.remove("show");
-      log("Status api: Aman.", "ok");
+      log("Api aman", "ok");
     }else{
-      log("Payload kebakaran tidak dikenali: " + payload, "warn");
+      log("Data api tidak dikenali", "warn");
     }
   }
 
@@ -737,8 +754,8 @@
 
     if(topic === base + "/status"){
       var p = payload.trim().toLowerCase();
-      if(p === "online" && wemosState !== "online"){ wemosState = "online"; log("Wemos online.", "ok"); }
-      else if(p === "offline" && wemosState !== "offline"){ wemosState = "offline"; log("Wemos offline.", "err"); }
+      if(p === "online" && wemosState !== "online"){ wemosState = "online"; log("Wemos online", "ok"); }
+      else if(p === "offline" && wemosState !== "offline"){ wemosState = "offline"; log("Wemos offline", "err"); }
       else if(p === "online"){ wemosState = "online"; }
       else if(p === "offline"){ wemosState = "offline"; }
       renderWemos();
@@ -748,14 +765,14 @@
     if(m && topic.indexOf(base + "/status/Lampu ") === 0){
       var ch = parseInt(m[1], 10);
       var val = payload.trim();
-      if(val !== "1" && val !== "0"){ log("Status relay CH " + ch + " tidak valid: " + payload, "warn"); return; }
+      if(val !== "1" && val !== "0"){ log("Status CH " + ch + " tidak valid", "warn"); return; }
       var on = val === "1";
       var changed = relayState[ch] !== on;
       relayState[ch] = on;
       if(pending[ch]){ clearTimeout(pending[ch].timer); delete pending[ch]; }
       var r = RELAYS[ch-1];
       renderRelay(r); renderSummary();
-      if(changed) log(r.name + " sekarang " + (on ? "ON" : "OFF") + " (balasan Wemos).", on ? "ok" : "");
+      if(changed) log(r.name + " " + (on ? "ON" : "OFF"), on ? "ok" : "");
       return;
     }
     if(topic === base + "/Suhu"){ handleSuhu(payload); return; }
@@ -763,10 +780,10 @@
     if(topic === base + "/sensor_status"){
       var s = payload.trim().toLowerCase();
       if(s === "error"){
-        if(!sensorError) log("Sensor DHT11 error di D8 (GPIO15). Periksa kabel, pull-up, atau ganti sensor.", "err");
+        if(!sensorError) log("Sensor DHT11 error", "err");
         setSensorError();
       }else if(s === "ok"){
-        if(sensorError){ sensorError = false; setSensorWaiting(); log("Sensor DHT11 kembali normal.", "ok"); }
+        if(sensorError){ sensorError = false; setSensorWaiting(); log("Sensor DHT11 normal", "ok"); }
       }
       return;
     }
@@ -837,8 +854,7 @@
               ", tujuan=" + (e.blockedURI || "-");
     diagError(msg);
     diagStatus("diblokir kebijakan keamanan halaman (CSP)", "bad");
-    log(msg + ". Artinya halaman di dalam Space tidak diizinkan membuka koneksi itu; " +
-        "pakai file unduhan GitHub Pages di panel Diagnostik.", "err");
+    log("Koneksi diblokir halaman", "err");
   });
 
   /* Tes jalur mentah tanpa password ke semua alamat kandidat bergantian:
@@ -847,21 +863,17 @@
     updateDiag();
     var list = candidateEndpoints();
     var results = [];
-    log("Tes jalur WebSocket mentah (tanpa password) ke " + list.length + " alamat…");
+    log("Tes jalur dimulai");
     function finish(){
       var open = null;
       results.forEach(function(r){ if(r.ok && !open) open = r; });
       if(open){
         diagStatus("jalur WebSocket TERBUKA: " + open.url, "ok");
         diagError("-");
-        log("Tes jalur BERHASIL di " + open.url + ". Berarti jalur tidak diblokir; " +
-            "bila Hubungkan tetap gagal, masalahnya di username/password MQTT " +
-            "(periksa dengan tombol Lihat di kolom password).", "ok");
+        log("Tes jalur berhasil", "ok");
       }else{
         diagStatus("semua jalur gagal (" + list.length + " alamat dicoba)", "bad");
-        log("Tes jalur GAGAL. Bila dashboard GitHub Pages bisa connect dari perangkat " +
-            "dan jaringan yang sama, halaman ini (di dalam Space) yang diblokir membuka WebSocket " +
-            "keluar; kendalikan relay lewat tombol hijau GitHub Pages di atas.", "err");
+        log("Tes jalur gagal", "err");
       }
     }
     function attempt(i){
@@ -873,7 +885,7 @@
         if(done) return; done = true;
         clearTimeout(timer);
         results.push({ url:t.url, ok:ok });
-        log("Tes " + t.url + " → " + (ok ? "TERBUKA" : "gagal (" + detail + ")"), ok ? "ok" : "warn");
+        log("Port " + t.port + (ok ? " terbuka" : " gagal"), ok ? "ok" : "warn");
         try{ ws.close(); }catch(e){}
         attempt(i+1);
       }
@@ -896,8 +908,7 @@
     els.tarif.value = "1500";
     saveConfig(); updateDiag(); renderSummary();
     diagStatus("config direset ke bawaan Avisha", "warn");
-    log("Config direset: wss://broker.avisha.id:8084/mqtt, username Arudam_mqtt, base topic Arudam_mqtt. " +
-        "Password tidak diubah; tekan Hubungkan ke Broker.");
+    log("Config direset");
   }
 
   /* Satu file utuh untuk GitHub Pages: library MQTT sudah tersemat di
@@ -910,6 +921,8 @@
     if(pwt) pwt.textContent = "Lihat";
     var logEl = clone.querySelector("#activityLog");
     if(logEl) logEl.innerHTML = "";
+    var logHead = clone.querySelector("#logHead");
+    if(logHead) logHead.classList.remove("show");
     var empty = clone.querySelector("#logEmpty");
     if(empty) empty.removeAttribute("style");
     var panel = clone.querySelector("#configPanel");
@@ -928,8 +941,7 @@
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    log("File index.html diunduh. Upload file itu ke repo GitHub Bapak (menggantikan index.html lama), " +
-        "lalu buka lewat GitHub Pages seperti dashboard lama. Password tidak ikut di dalam file.");
+    log("File index.html diunduh");
   }
 
   /* ---------------- Koneksi MQTT ---------------- */
@@ -942,7 +954,7 @@
     for(var i=1;i<=6;i++) topics.push(base + "/status/Lampu " + i);
     topics.forEach(function(t){
       client.subscribe(t, { qos:1 }, function(err){
-        if(err) log("Gagal subscribe " + t + ": " + err.message, "err");
+        if(err){ diagError(t + ": " + err.message); log("Gagal subscribe", "err"); }
       });
     });
   }
@@ -962,8 +974,7 @@
       connecting = false; brokerConnected = false; renderBroker();
       els.brokerText.textContent = "Library MQTT belum termuat";
       diagStatus("library MQTT tidak termuat", "bad");
-      log("Library MQTT belum termuat, jadi dashboard belum bisa menghubungi broker. " +
-          "Muat ulang halaman ini; bila tetap muncul, kabari lewat chat.", "err");
+      log("Library MQTT belum termuat", "err");
       return;
     }
     /* 2) Password wajib diisi; tanpa password broker Avisha pasti menolak.
@@ -972,7 +983,7 @@
     if(!els.password.value){
       openConfig(false);
       diagStatus("password kosong", "warn");
-      log("Password MQTT masih kosong. Isi password di Config, lalu tekan Hubungkan ke Broker.", "warn");
+      log("Password MQTT kosong", "warn");
       els.password.focus();
       updateDiag();
       return;
@@ -991,8 +1002,7 @@
     reconnectAttempts = 0;
     renderBroker();
     diagError("-");
-    log("Menghubungkan sebagai " + username + ". Dicoba bergantian: " +
-        list.map(function(c){ return c.url; }).join("  ·  "));
+    log("Menghubungkan ke broker");
 
     function allFailed(){
       if(token !== attemptToken) return;
@@ -1001,10 +1011,7 @@
       connecting = false;
       renderBroker();
       diagStatus("semua alamat gagal dijangkau dari halaman ini", "bad");
-      log("Broker tidak menjawab dari halaman ini, padahal alamatnya sama dengan dashboard " +
-          "GitHub Pages yang bisa connect. Kesimpulannya jalur WebSocket keluar dari halaman " +
-          "Space ini yang terhalang, bukan username/password. Kendalikan relay lewat tombol " +
-          "hijau \u201cBuka Dashboard di GitHub Pages\u201d di bagian atas halaman ini.", "err");
+      log("Broker tidak menjawab", "err");
       var banner = document.getElementById("launchBanner");
       if(banner && banner.style.display !== "none")
         banner.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -1018,7 +1025,7 @@
       var everConnected = false;
       diagStatus("mencoba " + (i+1) + "/" + list.length + ": " + c.url + " …", "warn");
       els.diagUrl.textContent = c.url;
-      log("Mencoba " + c.url + " …");
+      log("Mencoba port " + c.port);
 
       /* reconnectPeriod 0 selama masa percobaan: kegagalan langsung pindah
          ke alamat berikutnya, tidak mengulang alamat yang sama selamanya. */
@@ -1036,8 +1043,8 @@
         if(settled || token !== attemptToken) return;
         settled = true;
         clearTimeout(attemptTimer);
-        log(c.url + " tidak menjawab (" + reason + ")." +
-            (i + 1 < list.length ? " Lanjut alamat berikutnya…" : ""), "warn");
+        diagError(reason);
+        log("Port " + c.port + " tidak menjawab", "warn");
         try{ cl.end(true); }catch(e){}
         if(client === cl) client = null;
         attemptTimer = setTimeout(function(){ attempt(i+1); }, 300);
@@ -1061,14 +1068,14 @@
           els.port.value = c.port;
           els.path.value = c.path;
           saveConfig();
-          log("Alamat yang berhasil (" + c.url + ") disimpan sebagai Config baru.", "ok");
+          log("Config alamat diperbarui", "ok");
         }
         renderBroker();
         var cb = document.getElementById("connectBar");
         if(cb) cb.classList.remove("show");
         diagStatus("TERHUBUNG ke " + c.url, "ok");
         diagError("-");
-        log("Terhubung ke broker lewat " + c.url + ". Menunggu status Wemos…", "ok");
+        log("Broker terhubung", "ok");
         subscribeAll();
       });
       cl.on("message", onMessage);
@@ -1080,8 +1087,7 @@
         renderBroker();
         diagStatus("koneksi putus, menyambung ulang ke-" + reconnectAttempts + " ke " + c.url, "bad");
         if(reconnectAttempts >= 15){
-          log("Sudah 15 kali gagal menyambung ulang ke " + c.url + ". Berhenti mencoba; " +
-              "periksa internet lalu tekan Hubungkan lagi.", "err");
+          log("Gagal menyambung ulang", "err");
           attemptToken++;
           try{ cl.end(true); }catch(e){}
           if(client === cl) client = null;
@@ -1091,7 +1097,7 @@
       });
       cl.on("offline", function(){
         if(token !== attemptToken) return;
-        if(everConnected && brokerConnected) log("Koneksi broker terputus, mencoba menyambung ulang…", "warn");
+        if(everConnected && brokerConnected) log("Broker putus", "warn");
         brokerConnected = false;
         if(everConnected) connecting = true;
         renderBroker();
@@ -1099,7 +1105,7 @@
       cl.on("close", function(){
         if(token !== attemptToken) return;
         if(!everConnected){ fail("koneksi tertutup sebelum tersambung"); return; }
-        if(brokerConnected) log("Koneksi broker tertutup, mencoba menyambung ulang…", "warn");
+        if(brokerConnected) log("Broker tertutup", "warn");
         brokerConnected = false;
         renderBroker();
       });
@@ -1121,16 +1127,12 @@
           connecting = false;
           renderBroker();
           diagStatus("broker menjawab di " + c.url + " tetapi login ditolak", "bad");
-          log("Broker Avisha menjawab di " + c.url + " tetapi menolak login (" + msg + "). " +
-              "Artinya alamat dan jalur sudah benar; yang perlu diperiksa username dan password " +
-              "MQTT-nya. Tekan tombol Lihat di kolom password untuk memastikan ketikannya sama " +
-              "persis dengan dashboard lama, lalu tekan Hubungkan lagi. Password tersimpan yang " +
-              "salah sudah dihapus dari perangkat ini.", "err");
+          log("Login MQTT ditolak", "err");
           openConfig(true);
           return;
         }
         if(!everConnected) fail(msg);
-        else log("Error MQTT: " + msg, "err");
+        else log("Error MQTT", "err");
       });
     }
 
@@ -1150,7 +1152,7 @@
     wemosState = "unknown"; lastWemosMsgAt = 0;
     renderBroker(); renderWemos();
     diagStatus("diputuskan dari dashboard", "warn");
-    log("Koneksi ke broker diputuskan dari dashboard.");
+    log("Broker diputuskan");
   }
 
   /* ---------------- Event UI ---------------- */
@@ -1210,12 +1212,12 @@
 
   if(!libReady()){
     els.brokerText.textContent = "Library MQTT belum termuat";
-    log("Library MQTT belum termuat, jadi dashboard belum bisa menghubungi broker. Muat ulang halaman ini.", "err");
+    log("Library MQTT belum termuat", "err");
   }
 
   /* Bila password tersimpan dari sesi/perangkat ini, langsung hubungkan. */
   if(els.password.value){
-    log("Password tersimpan ditemukan, menghubungkan otomatis…");
+    log("Menghubungkan otomatis");
     connect();
   }else{
     var cb2 = document.getElementById("connectBar");
