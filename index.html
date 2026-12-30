@@ -14,7 +14,7 @@
     --yellow:#ffd34d; --yellow-soft:rgba(255,211,77,.20);
     --green:#2ee06f; --red:#ff4d4d; --amber:#ffb020; --grey:#aab2d8;
     --blue:#2f6bff;
-    --radius:18px;
+    --radius:14px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:#5b4fd6}
@@ -30,26 +30,26 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button,input{font:inherit}
-  button{min-height:40px;cursor:pointer}
+  button{min-height:34px;cursor:pointer}
   button:disabled{cursor:not-allowed;opacity:.78}
   :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+  .wrap{max-width:1040px;margin:0 auto;padding:10px 12px 22px}
 
   .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     box-shadow:0 10px 30px rgba(20,16,80,.25)}
 
   /* ---------- Header ---------- */
-  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px}
-  .brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
-  .brand .home{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;
-    background:var(--glass2);border:1px solid var(--line);border-radius:12px}
-  .brand h1{font-size:clamp(20px,3.4vw,28px);margin:0;letter-spacing:.2px;white-space:nowrap}
-  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-  .indicators{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(20,18,70,.28);font-size:13px;font-weight:600;min-height:36px}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--grey);flex:0 0 auto}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px}
+  .brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
+  .brand .home{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--glass2);border:1px solid var(--line);border-radius:10px}
+  .brand h1{font-size:clamp(17px,2.6vw,21px);margin:0;letter-spacing:.2px;white-space:nowrap}
+  .brand p{margin:1px 0 0;color:var(--muted);font-size:11.5px}
+  .indicators{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(20,18,70,.28);font-size:12px;font-weight:600;min-height:30px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--grey);flex:0 0 auto}
   .pill.ok{border-color:rgba(46,224,111,.65);color:#b9ffd2}
   .pill.ok .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
   .pill.bad{border-color:rgba(255,77,77,.6);color:#ffd2d2}
@@ -57,107 +57,111 @@
   .pill.warn{border-color:rgba(255,176,32,.65);color:#ffe3ae}
   .pill.warn .dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}
   .btn{border:1px solid var(--line);background:var(--glass2);color:var(--ink);
-    border-radius:12px;padding:9px 16px;font-weight:700;font-size:14px;
+    border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px;
     display:inline-flex;align-items:center;gap:8px;justify-content:center}
   .btn:hover:not(:disabled){background:rgba(255,255,255,.24)}
   .btn.danger{background:linear-gradient(180deg,#ff5a5a,#e02b2b);border-color:rgba(255,255,255,.35)}
   .btn.primary{background:linear-gradient(180deg,#3d7bff,#2456d6);border-color:rgba(255,255,255,.35)}
-  .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .btn svg{width:15px;height:15px;flex:0 0 auto}
 
   /* ---------- Config ---------- */
-  #configPanel{margin-top:14px;padding:18px;display:none}
+  #configPanel{margin-top:8px;padding:12px;display:none}
   #configPanel.open{display:block}
-  #configPanel h2{margin:0 0 4px;font-size:17px}
-  #configPanel .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
-  .cfg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
-  .field input{width:100%;min-height:42px;border-radius:11px;border:1px solid var(--line);
-    background:rgba(18,16,64,.38);color:var(--ink);padding:9px 12px;font-size:15px}
+  #configPanel h2{margin:0 0 3px;font-size:15px}
+  #configPanel .sub{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.45}
+  .cfg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .field input{width:100%;min-height:36px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(18,16,64,.38);color:var(--ink);padding:7px 10px;font-size:14px}
   .field input::placeholder{color:var(--faint)}
   .pw-wrap{position:relative}
   .pw-wrap input{padding-right:86px}
   .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);
     min-height:32px;border:1px solid var(--line);border-radius:9px;padding:4px 10px;
     background:rgba(255,255,255,.14);color:var(--ink);font-size:12.5px;font-weight:700}
-  .cfg-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-  .remember{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);
-    padding:8px 4px;min-height:40px;cursor:pointer}
-  .remember input{width:20px;height:20px;accent-color:var(--blue)}
-  .cfg-note{font-size:13px;color:var(--faint);line-height:1.55;margin:12px 0 0}
-  .diag{margin-top:16px;padding:14px 16px;border-radius:13px;background:rgba(18,16,64,.42);
+  .cfg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .remember{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
+    padding:5px 4px;min-height:34px;cursor:pointer}
+  .remember input{width:17px;height:17px;accent-color:var(--blue)}
+  .cfg-note{font-size:12px;color:var(--faint);line-height:1.45;margin:8px 0 0}
+  .diag{margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(18,16,64,.42);
     border:1px solid rgba(255,255,255,.16)}
-  .diag h3{margin:0 0 10px;font-size:14.5px}
-  .diag dl{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;margin:0;font-size:13.5px;line-height:1.5}
+  .diag h3{margin:0 0 7px;font-size:13.5px}
+  .diag dl{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;margin:0;font-size:12.5px;line-height:1.4}
   .diag dt{color:var(--faint);font-weight:700}
   .diag dd{margin:0;word-break:break-all;font-variant-numeric:tabular-nums}
   .diag .ok{color:#8ff5b1;font-weight:700}
   .diag .bad{color:#ffb3b3;font-weight:700}
   .diag .warn{color:#ffe3ae;font-weight:700}
-  .diag-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  @media (max-width:600px){ .diag dl{grid-template-columns:1fr} .diag dt{margin-top:6px} }
+  .diag-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  @media (max-width:600px){ .diag dl{grid-template-columns:118px 1fr} }
 
+  /* ---------- Bar hubungkan ringkas ---------- */
+  #connectBar{display:none;margin-top:8px;padding:8px 10px;align-items:center;gap:8px;flex-wrap:wrap}
+  #connectBar.show{display:flex}
+  #connectBar span{font-size:12.5px;color:var(--muted);margin-right:auto}
   /* ---------- Banner jalan keluar (GitHub Pages) ---------- */
-  .launch{margin-top:14px;padding:18px;border-color:rgba(255,211,77,.55);
+  .launch{margin-top:8px;padding:11px 12px;border-color:rgba(255,211,77,.55);
     background:linear-gradient(180deg,rgba(255,211,77,.20),rgba(255,255,255,.08))}
-  .launch h2{margin:0 0 6px;font-size:18px}
-  .launch p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .launch h2{margin:0 0 4px;font-size:15px}
+  .launch p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
   .launch .big-link{display:flex;align-items:center;justify-content:center;gap:10px;
-    margin-top:14px;padding:16px 18px;border-radius:14px;text-decoration:none;
+    margin-top:9px;padding:10px 14px;border-radius:11px;text-decoration:none;
     background:linear-gradient(180deg,#2fd66f,#17a34a);color:#fff;font-weight:800;
-    font-size:17px;border:1px solid rgba(255,255,255,.45);min-height:56px;text-align:center}
+    font-size:14.5px;border:1px solid rgba(255,255,255,.45);min-height:42px;text-align:center}
   .launch .big-link:hover{filter:brightness(1.08)}
   .launch .big-link svg{width:20px;height:20px;flex:0 0 auto}
-  .launch .small{margin-top:10px;font-size:13px;color:var(--faint)}
+  .launch .small{margin-top:7px;font-size:12px;color:var(--faint)}
 
   /* ---------- Alert ---------- */
-  #fireAlert{display:none;margin-top:14px;padding:14px 18px;border-radius:var(--radius);
+  #fireAlert{display:none;margin-top:8px;padding:10px 14px;border-radius:var(--radius);
     background:linear-gradient(180deg,rgba(255,60,60,.92),rgba(200,20,20,.92));
-    border:1px solid rgba(255,255,255,.5);font-weight:800;font-size:16px;text-align:center}
+    border:1px solid rgba(255,255,255,.5);font-weight:800;font-size:14px;text-align:center}
   #fireAlert.show{display:block;animation:blink 1s steps(2,start) infinite}
   @keyframes blink{50%{filter:brightness(1.25)}}
 
   /* ---------- Info cards ---------- */
-  .info-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px}
-  .info{padding:16px 18px;min-height:118px;display:flex;flex-direction:column}
-  .info .label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600}
-  .info .label svg{width:19px;height:19px}
-  .info .value{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:8px;line-height:1.1}
-  .info .note{margin-top:auto;padding-top:8px;color:var(--faint);font-size:12.5px;line-height:1.45}
+  .info-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+  .info{padding:9px 11px;min-height:70px;display:flex;flex-direction:column}
+  .info .label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;font-weight:600}
+  .info .label svg{width:15px;height:15px}
+  .info .value{font-size:clamp(19px,2.4vw,24px);font-weight:800;margin-top:4px;line-height:1.1}
+  .info .note{margin-top:auto;padding-top:4px;color:var(--faint);font-size:11px;line-height:1.35}
   .info .note.err{color:#ffb3b3;font-weight:700}
   .info .value.grey{color:var(--grey)}
   .info .value.danger{color:#ff8a8a}
   .info .value.safe{color:#8ff5b1}
-  #fireValue{font-size:clamp(20px,2.4vw,27px)}
+  #fireValue{font-size:clamp(16px,2vw,20px)}
 
   /* ---------- Master control ---------- */
-  section.block{margin-top:14px;padding:18px}
-  section.block h2{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:9px}
-  section.block h2 svg{width:20px;height:20px}
-  .master-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .master{border-radius:13px;border:1px solid rgba(255,255,255,.35);color:#fff;
-    font-weight:800;font-size:14.5px;padding:14px 10px;min-height:52px;
-    display:flex;align-items:center;justify-content:center;gap:9px;text-align:center}
-  .master svg{width:19px;height:19px;flex:0 0 auto}
+  .block{margin-top:8px;padding:10px 12px}
+  .block h2{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:7px}
+  .block h2 svg{width:16px;height:16px}
+  .master-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .master{border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#fff;
+    font-weight:800;font-size:13px;padding:8px 6px;min-height:40px;
+    display:flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+  .master svg{width:16px;height:16px;flex:0 0 auto}
   .master.on-all{background:linear-gradient(180deg,#2fd66f,#17a34a)}
   .master.off-all{background:linear-gradient(180deg,#ff5a5a,#d92b2b)}
   .master.night{background:linear-gradient(180deg,#4a5fd0,#2c3a94)}
   .master.away{background:linear-gradient(180deg,#8a5fd0,#5f3a9e)}
   .master:hover:not(:disabled){filter:brightness(1.1)}
-  .master-note{margin:12px 0 0;color:var(--faint);font-size:13px;line-height:1.55}
+  .master-note{margin:7px 0 0;color:var(--faint);font-size:11.5px;line-height:1.4}
 
   /* ---------- Relay cards ---------- */
-  .relay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .relay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
   .relay{position:relative;border:1px solid var(--line);border-radius:var(--radius);
-    background:var(--glass);color:var(--muted);padding:22px 12px 18px;text-align:center;
+    background:var(--glass);color:var(--muted);padding:11px 6px 9px;text-align:center;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     transition:background .25s,border-color .25s,color .25s,box-shadow .25s;width:100%}
-  .relay .icon{display:grid;place-items:center;height:56px}
-  .relay .icon svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.6;
+  .relay .icon{display:grid;place-items:center;height:34px}
+  .relay .icon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;
     stroke-linecap:round;stroke-linejoin:round;transition:filter .25s}
-  .relay .name{display:block;font-size:16.5px;font-weight:700;margin-top:8px;color:inherit}
-  .relay .state{display:block;font-size:12.5px;font-weight:800;letter-spacing:1.6px;margin-top:5px}
-  .relay .watt{display:block;font-size:12.5px;color:var(--faint);margin-top:5px}
-  .relay .ch{position:absolute;top:10px;left:12px;font-size:11.5px;font-weight:700;color:var(--faint)}
+  .relay .name{display:block;font-size:14.5px;font-weight:700;margin-top:3px;color:inherit}
+  .relay .state{display:block;font-size:11px;font-weight:800;letter-spacing:1.4px;margin-top:2px}
+  .relay .watt{display:block;font-size:11px;color:var(--faint);margin-top:2px}
+  .relay .ch{position:absolute;top:6px;left:8px;font-size:10px;font-weight:700;color:var(--faint)}
   .relay.is-on{background:linear-gradient(180deg,rgba(255,211,77,.34),rgba(255,170,40,.20));
     border-color:var(--yellow);color:#fff;
     box-shadow:0 0 26px rgba(255,200,60,.35),inset 0 0 18px rgba(255,211,77,.18)}
@@ -173,35 +177,54 @@
   .relay:not(:disabled):active{transform:scale(.985)}
 
   /* ---------- Activity ---------- */
-  .log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .log li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:12px;
-    background:rgba(20,18,70,.30);border:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.45}
-  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:13px;flex:0 0 auto}
+  .log{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:220px;overflow:auto}
+  .log li{display:flex;gap:12px;align-items:baseline;padding:6px 10px;border-radius:9px;
+    background:rgba(20,18,70,.30);border:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.4}
+  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:12px;flex:0 0 auto}
   .log li.warn{border-color:rgba(255,176,32,.55)}
   .log li.err{border-color:rgba(255,77,77,.6)}
   .log li.ok{border-color:rgba(46,224,111,.45)}
-  .empty{color:var(--faint);font-size:14px;margin:0}
+  .empty{color:var(--faint);font-size:12.5px;margin:0}
 
-  footer{margin-top:16px;padding:14px 18px;color:var(--muted);font-size:13px;line-height:1.65}
+  details.block summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;
+    font-size:14.5px;font-weight:800;min-height:30px}
+  details.block summary::-webkit-details-marker{display:none}
+  details.block summary svg{width:16px;height:16px}
+  details.block summary .chev{margin-left:auto;color:var(--faint);font-size:12px;font-weight:700}
+  details.block[open] summary{margin-bottom:8px}
+  footer{margin-top:8px;padding:9px 12px;color:var(--muted);font-size:11.5px;line-height:1.5}
   footer b{color:var(--ink)}
 
   @media (max-width:900px){
     .info-grid{grid-template-columns:repeat(3,1fr)}
+    .info:last-child{grid-column:span 2}
     .relay-grid{grid-template-columns:repeat(3,1fr)}
     .master-grid{grid-template-columns:repeat(2,1fr)}
     .cfg-grid{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:600px){
-    .wrap{padding:12px 12px 36px}
-    .brand h1{white-space:normal}
-    .info-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-    .info{min-height:106px;padding:14px}
-    .info:last-child{grid-column:span 2}
-    .relay-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-    .relay{padding:18px 8px 15px}
-    .cfg-grid{grid-template-columns:1fr}
-    header{padding:14px}
-    section.block{padding:15px 14px}
+    .wrap{padding:8px 8px 18px}
+    header{padding:9px 10px;gap:7px}
+    .brand{width:100%}
+    .brand p{font-size:11px}
+    .indicators{width:100%}
+    .pill{flex:1 1 auto;justify-content:center}
+    .btn{flex:1 1 auto}
+    .info-grid{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+    .info{min-height:60px;padding:8px 9px}
+    .info .label{font-size:11px}
+    .info .value{font-size:17px}
+    #fireValue{font-size:14.5px}
+    .info .note{font-size:10px}
+    .block{margin-top:6px;padding:9px 10px}
+    .master-grid{gap:6px}
+    .master{min-height:38px;font-size:12.5px;padding:7px 4px}
+    .relay-grid{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+    .relay{padding:10px 4px 8px}
+    .relay .name{font-size:13.5px}
+    .cfg-grid{grid-template-columns:repeat(2,1fr)}
+    .field input{font-size:13px}
+    .launch{margin-top:6px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -218,7 +241,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay terpasang &middot; DHT11 di D8 (GPIO15)</p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.4 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -235,84 +258,24 @@
     </div>
   </header>
 
+  <div class="glass" id="connectBar">
+    <span>Belum terhubung. Isi password MQTT untuk mulai mengendalikan relay.</span>
+    <button class="btn primary" id="connectBarBtn" type="button">Isi Password &amp; Hubungkan</button>
+  </div>
+
   <section class="glass launch" id="launchBanner" aria-label="Buka dashboard yang bisa terhubung">
     <h2>Kontrol relay dibuka dari GitHub Pages</h2>
-    <p>Halaman di dalam Space ini tidak diizinkan membuka koneksi WebSocket keluar
-      ke broker Avisha, jadi tombol Hubungkan di bawah tidak akan tersambung dari sini
-      &mdash; ini batas halaman Space, bukan salah username atau password.
-      Dashboard Bapak di GitHub Pages memakai alamat broker yang sama
-      (<b>wss://broker.avisha.id:8084/mqtt</b>) &mdash; alamat itu menjawab
-      handshake WebSocket saat diperiksa, dan dashboard lama di sana yang
-      Bapak laporkan bisa connect.</p>
+    <p>Halaman Space ini terhalang membuka koneksi ke broker Avisha; dashboard di GitHub Pages yang bisa terhubung dan mengendalikan relay.</p>
     <a class="big-link" href="https://arudammediatech.github.io/Smart_Relay_IoT/"
        target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       Buka Dashboard di GitHub Pages
     </a>
-    <p class="small">Di sana tekan <b>Connect</b> dengan username dan password MQTT yang sama.
-      Untuk memakai tampilan V2 ini di GitHub Pages, unduh file-nya lewat tombol
-      &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di panel Diagnostik Koneksi
-      (buka Config di atas), lalu upload menggantikan index.html lama di repo GitHub.</p>
+    <p class="small">Untuk memakai tampilan V2.4 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
+      &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di Config (panelnya di bawah kartu relay).</p>
   </section>
 
-  <section class="glass" id="configPanel" aria-label="Pengaturan koneksi MQTT">
-    <h2>Pengaturan Koneksi MQTT</h2>
-    <p class="sub">Isi password MQTT lalu tekan Hubungkan. Password tidak ditulis di dalam kode dashboard.
-      Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
-      (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
-      jadi tidak dipakai untuk password).
-      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.3 &middot; 30 Des 2026</b>
-      (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
-      Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
-      relay, pakai tombol hijau GitHub Pages di atas.</p>
-    <div class="cfg-grid">
-      <div class="field"><label for="cfgBroker">Broker</label>
-        <input id="cfgBroker" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="broker.avisha.id"></div>
-      <div class="field"><label for="cfgPort">Port WSS</label>
-        <input id="cfgPort" type="number" inputmode="numeric" min="1" max="65535" value="8084"></div>
-      <div class="field"><label for="cfgPath">Path WSS</label>
-        <input id="cfgPath" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="/mqtt"></div>
-      <div class="field"><label for="cfgBase">Base Topic</label>
-        <input id="cfgBase" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
-      <div class="field"><label for="cfgUsername">Username MQTT</label>
-        <input id="cfgUsername" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
-      <div class="field"><label for="cfgPassword">Password MQTT</label>
-        <span class="pw-wrap">
-          <input id="cfgPassword" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Diisi saat menghubungkan">
-          <button class="pw-toggle" id="pwToggle" type="button" aria-label="Lihat password yang diketik">Lihat</button>
-        </span></div>
-      <div class="field"><label for="cfgTarif">Tarif Listrik (Rp/kWh)</label>
-        <input id="cfgTarif" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
-    </div>
-    <div class="cfg-actions">
-      <button class="btn primary" id="connectBtn" type="button">Hubungkan ke Broker</button>
-      <label class="remember"><input type="checkbox" id="cfgRemember"> Ingat password di perangkat ini</label>
-    </div>
-    <p class="cfg-note">Broker, port, base topic, username, dan tarif disimpan di perangkat ini.
-      Password hanya disimpan selama tab terbuka, kecuali kotak &ldquo;Ingat password&rdquo; dicentang.</p>
 
-    <div class="diag" aria-label="Diagnostik koneksi">
-      <h3>Diagnostik Koneksi</h3>
-      <dl>
-        <dt>Library MQTT</dt><dd id="diagLib">memeriksa&hellip;</dd>
-        <dt>Alamat WSS yang dicoba</dt><dd id="diagUrl">-</dd>
-        <dt>Username / Base topic</dt><dd id="diagUser">-</dd>
-        <dt>Password terisi</dt><dd id="diagPw">-</dd>
-        <dt>Status terakhir</dt><dd id="diagStatus">belum mencoba</dd>
-        <dt>Error mentah terakhir</dt><dd id="diagError">-</dd>
-      </dl>
-      <div class="diag-actions">
-        <button class="btn" id="wsTestBtn" type="button">Tes Jalur WebSocket</button>
-        <button class="btn" id="resetCfgBtn" type="button">Reset Config ke Bawaan Avisha</button>
-        <button class="btn" id="downloadBtn" type="button">Unduh index.html untuk GitHub Pages</button>
-      </div>
-      <p class="cfg-note"><b>Tes Jalur WebSocket</b> membuka jalur mentah ke broker tanpa password.
-        Bila tes ini gagal di halaman Space padahal dashboard GitHub Pages bisa connect dari
-        perangkat yang sama, berarti halaman Space ini yang diblokir membuka WebSocket keluar.
-        File unduhan sudah satu file utuh (library MQTT di dalamnya, tanpa password) dan siap
-        di-upload ke repo GitHub menggantikan index.html lama.</p>
-    </div>
-  </section>
 
   <div id="fireAlert" role="alert">PERINGATAN: Sensor api mendeteksi bahaya kebakaran!</div>
 
@@ -366,11 +329,70 @@
 
   <div class="relay-grid" id="relayGrid" aria-label="Kartu relay"></div>
 
-  <section class="block glass" aria-label="Aktivitas terakhir">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir</h2>
+  <section class="glass" id="configPanel" aria-label="Pengaturan koneksi MQTT">
+    <h2>Pengaturan Koneksi MQTT</h2>
+    <p class="sub">Isi password MQTT lalu tekan Hubungkan. Password tidak ditulis di dalam kode dashboard.
+      Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
+      (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
+      jadi tidak dipakai untuk password).
+      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.4 ringkas &middot; 31 Des 2026</b>
+      (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
+      Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
+      relay, pakai tombol hijau GitHub Pages di atas.</p>
+    <div class="cfg-grid">
+      <div class="field"><label for="cfgBroker">Broker</label>
+        <input id="cfgBroker" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="broker.avisha.id"></div>
+      <div class="field"><label for="cfgPort">Port WSS</label>
+        <input id="cfgPort" type="number" inputmode="numeric" min="1" max="65535" value="8084"></div>
+      <div class="field"><label for="cfgPath">Path WSS</label>
+        <input id="cfgPath" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="/mqtt"></div>
+      <div class="field"><label for="cfgBase">Base Topic</label>
+        <input id="cfgBase" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
+      <div class="field"><label for="cfgUsername">Username MQTT</label>
+        <input id="cfgUsername" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
+      <div class="field"><label for="cfgPassword">Password MQTT</label>
+        <span class="pw-wrap">
+          <input id="cfgPassword" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Diisi saat menghubungkan">
+          <button class="pw-toggle" id="pwToggle" type="button" aria-label="Lihat password yang diketik">Lihat</button>
+        </span></div>
+      <div class="field"><label for="cfgTarif">Tarif Listrik (Rp/kWh)</label>
+        <input id="cfgTarif" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
+    </div>
+    <div class="cfg-actions">
+      <button class="btn primary" id="connectBtn" type="button">Hubungkan ke Broker</button>
+      <label class="remember"><input type="checkbox" id="cfgRemember"> Ingat password di perangkat ini</label>
+    </div>
+    <p class="cfg-note">Broker, port, base topic, username, dan tarif disimpan di perangkat ini.
+      Password hanya disimpan selama tab terbuka, kecuali kotak &ldquo;Ingat password&rdquo; dicentang.</p>
+
+    <div class="diag" aria-label="Diagnostik koneksi">
+      <h3>Diagnostik Koneksi</h3>
+      <dl>
+        <dt>Library MQTT</dt><dd id="diagLib">memeriksa&hellip;</dd>
+        <dt>Alamat WSS yang dicoba</dt><dd id="diagUrl">-</dd>
+        <dt>Username / Base topic</dt><dd id="diagUser">-</dd>
+        <dt>Password terisi</dt><dd id="diagPw">-</dd>
+        <dt>Status terakhir</dt><dd id="diagStatus">belum mencoba</dd>
+        <dt>Error mentah terakhir</dt><dd id="diagError">-</dd>
+      </dl>
+      <div class="diag-actions">
+        <button class="btn" id="wsTestBtn" type="button">Tes Jalur WebSocket</button>
+        <button class="btn" id="resetCfgBtn" type="button">Reset Config ke Bawaan Avisha</button>
+        <button class="btn" id="downloadBtn" type="button">Unduh index.html untuk GitHub Pages</button>
+      </div>
+      <p class="cfg-note"><b>Tes Jalur WebSocket</b> membuka jalur mentah ke broker tanpa password.
+        Bila tes ini gagal di halaman Space padahal dashboard GitHub Pages bisa connect dari
+        perangkat yang sama, berarti halaman Space ini yang diblokir membuka WebSocket keluar.
+        File unduhan sudah satu file utuh (library MQTT di dalamnya, tanpa password) dan siap
+        di-upload ke repo GitHub menggantikan index.html lama.</p>
+    </div>
+  </section>
+
+  <details class="block glass" id="activityPanel">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir<span class="chev">ketuk untuk membuka</span></summary>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
-  </section>
+  </details>
 
   <footer class="glass">
     <b>Catatan perangkat:</b> Relay 1&ndash;6 terpasang di Wemos D1 mini (D5, D6, D7, D4, D3, D2).
@@ -891,7 +913,11 @@
     var empty = clone.querySelector("#logEmpty");
     if(empty) empty.removeAttribute("style");
     var panel = clone.querySelector("#configPanel");
-    if(panel) panel.classList.add("open");
+    if(panel) panel.classList.remove("open");
+    var act = clone.querySelector("#activityPanel");
+    if(act) act.removeAttribute("open");
+    var cbar = clone.querySelector("#connectBar");
+    if(cbar) cbar.classList.remove("show");
     var banner = clone.querySelector("#launchBanner");
     if(banner) banner.remove();
     var html = "<!doctype html>\n" + clone.outerHTML;
@@ -944,8 +970,7 @@
        Spasi di tepi dibersihkan (sering ikut saat menempel dari HP). */
     els.password.value = els.password.value.trim();
     if(!els.password.value){
-      els.configPanel.classList.add("open");
-      els.configToggle.setAttribute("aria-expanded", "true");
+      openConfig(false);
       diagStatus("password kosong", "warn");
       log("Password MQTT masih kosong. Isi password di Config, lalu tekan Hubungkan ke Broker.", "warn");
       els.password.focus();
@@ -1039,6 +1064,8 @@
           log("Alamat yang berhasil (" + c.url + ") disimpan sebagai Config baru.", "ok");
         }
         renderBroker();
+        var cb = document.getElementById("connectBar");
+        if(cb) cb.classList.remove("show");
         diagStatus("TERHUBUNG ke " + c.url, "ok");
         diagError("-");
         log("Terhubung ke broker lewat " + c.url + ". Menunggu status Wemos…", "ok");
@@ -1099,9 +1126,7 @@
               "MQTT-nya. Tekan tombol Lihat di kolom password untuk memastikan ketikannya sama " +
               "persis dengan dashboard lama, lalu tekan Hubungkan lagi. Password tersimpan yang " +
               "salah sudah dihapus dari perangkat ini.", "err");
-          els.configPanel.classList.add("open");
-          els.configToggle.setAttribute("aria-expanded", "true");
-          els.password.focus();
+          openConfig(true);
           return;
         }
         if(!everConnected) fail(msg);
@@ -1129,10 +1154,19 @@
   }
 
   /* ---------------- Event UI ---------------- */
+  function openConfig(focusPassword){
+    els.configPanel.classList.add("open");
+    els.configToggle.setAttribute("aria-expanded", "true");
+    els.configPanel.scrollIntoView({ behavior:"smooth", block:"start" });
+    if(focusPassword) setTimeout(function(){ els.password.focus(); }, 350);
+  }
   els.configToggle.addEventListener("click", function(){
     var open = els.configPanel.classList.toggle("open");
     els.configToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) els.configPanel.scrollIntoView({ behavior:"smooth", block:"start" });
   });
+  var connectBarBtn = document.getElementById("connectBarBtn");
+  if(connectBarBtn) connectBarBtn.addEventListener("click", function(){ openConfig(true); });
   els.pwToggle.addEventListener("click", function(){
     var show = els.password.type === "password";
     els.password.type = show ? "text" : "password";
@@ -1162,6 +1196,11 @@
     var lb = document.getElementById("launchBanner");
     if(lb) lb.style.display = "none";
   }
+  var actPanel = document.getElementById("activityPanel");
+  if(actPanel) actPanel.addEventListener("toggle", function(){
+    var chev = actPanel.querySelector(".chev");
+    if(chev) chev.textContent = actPanel.open ? "ketuk untuk menutup" : "ketuk untuk membuka";
+  });
   loadConfig();
   buildCards();
   renderBroker();
@@ -1179,8 +1218,8 @@
     log("Password tersimpan ditemukan, menghubungkan otomatis…");
     connect();
   }else{
-    els.configPanel.classList.add("open");
-    els.configToggle.setAttribute("aria-expanded", "true");
+    var cb2 = document.getElementById("connectBar");
+    if(cb2) cb2.classList.add("show");
   }
 })();
 </script>
