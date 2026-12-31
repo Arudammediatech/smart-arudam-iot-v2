@@ -74,19 +74,37 @@
   .field input{width:100%;min-height:36px;border-radius:9px;border:1px solid var(--line);
     background:rgba(18,16,64,.38);color:var(--ink);padding:7px 10px;font-size:14px}
   .field input::placeholder{color:var(--faint)}
-  .pw-wrap{position:relative}
-  .pw-wrap input{padding-right:86px}
-  .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);
-    min-height:32px;border:1px solid var(--line);border-radius:9px;padding:4px 10px;
-    background:rgba(255,255,255,.14);color:var(--ink);font-size:12.5px;font-weight:700}
-  .cfg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .pw-wrap{position:relative;display:block}
+  .pw-wrap input{padding-right:50px}
+  .pw-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);
+    width:38px;min-height:32px;border:1px solid var(--line);border-radius:9px;padding:4px;
+    background:rgba(255,255,255,.14);color:var(--ink);
+    display:grid;place-items:center}
+  .pw-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .pw-toggle .icon-eye-off{display:none}
+  .pw-toggle.showing .icon-eye{display:none}
+  .pw-toggle.showing .icon-eye-off{display:block}
+  /* Tombol hubungkan tepat di bawah kolom Password MQTT (kolom kanan) */
+  .cfg-actions{grid-column:3;display:flex;flex-direction:column;gap:2px;align-self:start}
+  .cfg-actions .btn{width:100%;min-height:38px}
+  @media (max-width:900px){ .cfg-actions{grid-column:2} }
   .remember{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
     padding:5px 4px;min-height:34px;cursor:pointer}
   .remember input{width:17px;height:17px;accent-color:var(--blue)}
   .cfg-note{font-size:12px;color:var(--faint);line-height:1.45;margin:8px 0 0}
   .diag{margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(18,16,64,.42);
     border:1px solid rgba(255,255,255,.16)}
-  .diag h3{margin:0 0 7px;font-size:13.5px}
+  .collapse-toggle{width:100%;display:flex;align-items:center;gap:8px;background:none;
+    border:0;color:var(--ink);font-weight:800;text-align:left;padding:2px 0;min-height:34px}
+  .collapse-toggle .chev{margin-left:auto;flex:0 0 auto;width:18px;height:18px;
+    stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .2s}
+  .collapse-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .collapse-toggle .hint{margin-left:auto;color:var(--faint);font-size:11.5px;font-weight:600}
+  .collapse-toggle .hint + .chev{margin-left:0}
+  .diag-title{font-size:13.5px}
+  .diag-body{margin-top:7px}
   .diag dl{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;margin:0;font-size:12.5px;line-height:1.4}
   .diag dt{color:var(--faint);font-weight:700}
   .diag dd{margin:0;word-break:break-all;font-variant-numeric:tabular-nums}
@@ -176,14 +194,23 @@
   .relay:not(:disabled):hover{border-color:rgba(255,255,255,.55)}
   .relay:not(:disabled):active{transform:scale(.985)}
 
-  /* ---------- Aktivitas: selalu tampil, 2 baris x 4 kolom ---------- */
+  /* ---------- Detail Aktifitas Terakhir: selalu tampil, 2 baris x 4 kolom ---------- */
   .log{list-style:none;margin:0;padding:0;display:grid;
     grid-template-columns:repeat(4,1fr);gap:0 18px}
-  .log li{display:flex;flex-direction:column;gap:1px;min-width:0;
-    padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.10);
-    font-size:12.5px;line-height:1.35}
-  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11px;white-space:nowrap}
-  .log li span{min-width:0;overflow-wrap:break-word;font-weight:600}
+  .log li{display:flex;flex-direction:column;gap:2px;min-width:0;
+    padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.10);
+    font-size:14.5px;line-height:1.35}
+  .log time{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+  .log .msg{display:flex;align-items:center;gap:8px;min-width:0;
+    overflow-wrap:break-word;font-weight:700}
+  .log .msg>span:last-child{min-width:0}
+  .log .led{width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+    background:rgba(159,216,255,.55);border:1px solid rgba(255,255,255,.35)}
+  .log li.is-on .msg{color:#8ff5b1}
+  .log li.is-on .led{background:var(--green);border-color:rgba(255,255,255,.6);
+    box-shadow:0 0 9px var(--green),0 0 3px var(--green)}
+  .log li.is-off .msg{color:var(--muted)}
+  .log li.is-off .led{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.30)}
   .log li.warn time{color:#ffd98a}
   .log li.err time{color:#ffb3b3}
   .log li.ok time{color:#8ff5b1}
@@ -191,8 +218,10 @@
   @media (max-width:700px) and (orientation:portrait){
     .log{grid-template-columns:repeat(2,1fr);gap:0 14px}
   }
-  footer{margin-top:8px;padding:9px 12px;color:var(--muted);font-size:11.5px;line-height:1.5}
+  footer{margin-top:8px;padding:7px 12px;color:var(--muted);font-size:11.5px;line-height:1.5}
   footer b{color:var(--ink)}
+  footer .collapse-toggle{font-size:12.5px}
+  .footer-body{padding:2px 0 4px}
 
   @media (max-width:900px){
     .info-grid{grid-template-columns:repeat(3,1fr)}
@@ -240,7 +269,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.6 ringkas</b></p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.7 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -270,8 +299,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       Buka Dashboard di GitHub Pages
     </a>
-    <p class="small">Untuk memakai tampilan V2.6 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
-      &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di Config (panelnya di bawah kartu relay).</p>
+    <p class="small">Untuk memakai tampilan V2.7 ringkas ini di GitHub Pages, unduh file-nya lewat tombol
+      &ldquo;Unduh index.html untuk GitHub Pages&rdquo; di Config (panel Pengaturan Koneksi ada di atas Master Control).</p>
   </section>
 
 
@@ -306,6 +335,74 @@
     </div>
   </div>
 
+  <section class="glass" id="configPanel" aria-label="Pengaturan koneksi MQTT">
+    <h2>Pengaturan Koneksi MQTT</h2>
+    <p class="sub">Isi password MQTT lalu tekan Hubungkan. Password tidak ditulis di dalam kode dashboard.
+      Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
+      (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
+      jadi tidak dipakai untuk password).
+      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.7 ringkas &middot; 31 Des 2026</b>
+      (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
+      Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
+      relay, pakai tombol hijau GitHub Pages di atas.</p>
+    <div class="cfg-grid">
+      <div class="field"><label for="cfgBroker">Broker</label>
+        <input id="cfgBroker" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="broker.avisha.id"></div>
+      <div class="field"><label for="cfgPort">Port WSS</label>
+        <input id="cfgPort" type="number" inputmode="numeric" min="1" max="65535" value="8084"></div>
+      <div class="field"><label for="cfgPath">Path WSS</label>
+        <input id="cfgPath" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="/mqtt"></div>
+      <div class="field"><label for="cfgBase">Base Topic</label>
+        <input id="cfgBase" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
+      <div class="field"><label for="cfgUsername">Username MQTT</label>
+        <input id="cfgUsername" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
+      <div class="field"><label for="cfgPassword">Password MQTT</label>
+        <span class="pw-wrap">
+          <input id="cfgPassword" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Diisi saat menghubungkan">
+          <button class="pw-toggle" id="pwToggle" type="button" aria-label="Lihat password yang diketik" aria-pressed="false" title="Lihat password">
+            <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </span></div>
+      <div class="field"><label for="cfgTarif">Tarif Listrik (Rp/kWh)</label>
+        <input id="cfgTarif" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
+      <div class="cfg-actions">
+        <button class="btn primary" id="connectBtn" type="button">Hubungkan ke Broker</button>
+        <label class="remember"><input type="checkbox" id="cfgRemember"> Ingat password di perangkat ini</label>
+      </div>
+    </div>
+    <p class="cfg-note">Broker, port, base topic, username, dan tarif disimpan di perangkat ini.
+      Password hanya disimpan selama tab terbuka, kecuali kotak &ldquo;Ingat password&rdquo; dicentang.</p>
+
+    <div class="diag" aria-label="Diagnostik koneksi">
+      <button class="collapse-toggle" id="diagToggle" type="button" aria-expanded="false" aria-controls="diagBody">
+        <span class="diag-title">Diagnostik Koneksi</span>
+        <span class="hint" id="diagHint">ketuk untuk menampilkan</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="diag-body" id="diagBody" hidden>
+      <dl>
+        <dt>Library MQTT</dt><dd id="diagLib">memeriksa&hellip;</dd>
+        <dt>Alamat WSS yang dicoba</dt><dd id="diagUrl">-</dd>
+        <dt>Username / Base topic</dt><dd id="diagUser">-</dd>
+        <dt>Password terisi</dt><dd id="diagPw">-</dd>
+        <dt>Status terakhir</dt><dd id="diagStatus">belum mencoba</dd>
+        <dt>Error mentah terakhir</dt><dd id="diagError">-</dd>
+      </dl>
+      <div class="diag-actions">
+        <button class="btn" id="wsTestBtn" type="button">Tes Jalur WebSocket</button>
+        <button class="btn" id="resetCfgBtn" type="button">Reset Config ke Bawaan Avisha</button>
+        <button class="btn" id="downloadBtn" type="button">Unduh index.html untuk GitHub Pages</button>
+      </div>
+      <p class="cfg-note"><b>Tes Jalur WebSocket</b> membuka jalur mentah ke broker tanpa password.
+        Bila tes ini gagal di halaman Space padahal dashboard GitHub Pages bisa connect dari
+        perangkat yang sama, berarti halaman Space ini yang diblokir membuka WebSocket keluar.
+        File unduhan sudah satu file utuh (library MQTT di dalamnya, tanpa password) dan siap
+        di-upload ke repo GitHub menggantikan index.html lama.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block glass" aria-label="Kontrol utama">
     <h2><svg viewBox="0 0 24 24" fill="#ffd34d" stroke="#ffd34d" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Master Control</h2>
     <div class="master-grid">
@@ -328,77 +425,25 @@
 
   <div class="relay-grid" id="relayGrid" aria-label="Kartu relay"></div>
 
-  <section class="glass" id="configPanel" aria-label="Pengaturan koneksi MQTT">
-    <h2>Pengaturan Koneksi MQTT</h2>
-    <p class="sub">Isi password MQTT lalu tekan Hubungkan. Password tidak ditulis di dalam kode dashboard.
-      Alamat broker yang benar adalah <b>wss://broker.avisha.id:8084/mqtt</b>
-      (port 8084 = WebSocket aman/WSS; port 8083 adalah WebSocket polos tanpa TLS,
-      jadi tidak dipakai untuk password).
-      Username <b>Arudam_mqtt</b>. Versi dashboard: <b>V2.6 ringkas &middot; 31 Des 2026</b>
-      (bila tulisan ini tidak ada, yang terbuka masih versi lama dari cache).
-      Dari halaman Space ini koneksi keluar ke broker terhalang &mdash; untuk mengendalikan
-      relay, pakai tombol hijau GitHub Pages di atas.</p>
-    <div class="cfg-grid">
-      <div class="field"><label for="cfgBroker">Broker</label>
-        <input id="cfgBroker" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="broker.avisha.id"></div>
-      <div class="field"><label for="cfgPort">Port WSS</label>
-        <input id="cfgPort" type="number" inputmode="numeric" min="1" max="65535" value="8084"></div>
-      <div class="field"><label for="cfgPath">Path WSS</label>
-        <input id="cfgPath" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="/mqtt"></div>
-      <div class="field"><label for="cfgBase">Base Topic</label>
-        <input id="cfgBase" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
-      <div class="field"><label for="cfgUsername">Username MQTT</label>
-        <input id="cfgUsername" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="Arudam_mqtt"></div>
-      <div class="field"><label for="cfgPassword">Password MQTT</label>
-        <span class="pw-wrap">
-          <input id="cfgPassword" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Diisi saat menghubungkan">
-          <button class="pw-toggle" id="pwToggle" type="button" aria-label="Lihat password yang diketik">Lihat</button>
-        </span></div>
-      <div class="field"><label for="cfgTarif">Tarif Listrik (Rp/kWh)</label>
-        <input id="cfgTarif" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
-    </div>
-    <div class="cfg-actions">
-      <button class="btn primary" id="connectBtn" type="button">Hubungkan ke Broker</button>
-      <label class="remember"><input type="checkbox" id="cfgRemember"> Ingat password di perangkat ini</label>
-    </div>
-    <p class="cfg-note">Broker, port, base topic, username, dan tarif disimpan di perangkat ini.
-      Password hanya disimpan selama tab terbuka, kecuali kotak &ldquo;Ingat password&rdquo; dicentang.</p>
-
-    <div class="diag" aria-label="Diagnostik koneksi">
-      <h3>Diagnostik Koneksi</h3>
-      <dl>
-        <dt>Library MQTT</dt><dd id="diagLib">memeriksa&hellip;</dd>
-        <dt>Alamat WSS yang dicoba</dt><dd id="diagUrl">-</dd>
-        <dt>Username / Base topic</dt><dd id="diagUser">-</dd>
-        <dt>Password terisi</dt><dd id="diagPw">-</dd>
-        <dt>Status terakhir</dt><dd id="diagStatus">belum mencoba</dd>
-        <dt>Error mentah terakhir</dt><dd id="diagError">-</dd>
-      </dl>
-      <div class="diag-actions">
-        <button class="btn" id="wsTestBtn" type="button">Tes Jalur WebSocket</button>
-        <button class="btn" id="resetCfgBtn" type="button">Reset Config ke Bawaan Avisha</button>
-        <button class="btn" id="downloadBtn" type="button">Unduh index.html untuk GitHub Pages</button>
-      </div>
-      <p class="cfg-note"><b>Tes Jalur WebSocket</b> membuka jalur mentah ke broker tanpa password.
-        Bila tes ini gagal di halaman Space padahal dashboard GitHub Pages bisa connect dari
-        perangkat yang sama, berarti halaman Space ini yang diblokir membuka WebSocket keluar.
-        File unduhan sudah satu file utuh (library MQTT di dalamnya, tanpa password) dan siap
-        di-upload ke repo GitHub menggantikan index.html lama.</p>
-    </div>
-  </section>
-
-  <section class="block glass" id="activityPanel" aria-label="Aktivitas terakhir">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Aktivitas Terakhir</h2>
+  <section class="block glass" id="activityPanel" aria-label="Detail Aktifitas Terakhir">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Detail Aktifitas Terakhir</h2>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
   </section>
 
   <footer class="glass">
-    <b>Catatan perangkat:</b> Relay 1&ndash;6 terpasang di Wemos D1 mini (D5, D6, D7, D4, D3, D2).
-    Channel 7 Mesin Air dan 8 Kipas Angin masih cadangan, belum ada relay fisiknya.
-    DHT11 terhubung ke <b>D8 (GPIO15)</b>; pin ini adalah pin boot ESP8266, jadi bila Wemos gagal
-    menyala dengan sensor terpasang, pindahkan data DHT ke D1 dan ubah DHTPIN di program.
-    Status pada kartu relay berasal dari balasan Wemos, bukan sekadar klik tombol.
+    <button class="collapse-toggle" id="footerToggle" type="button" aria-expanded="false" aria-controls="footerBody">
+      <span><b>Catatan perangkat</b></span>
+      <span class="hint" id="footerHint">ketuk untuk menampilkan</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="footer-body" id="footerBody" hidden>
+      Relay 1&ndash;6 terpasang di Wemos D1 mini (D5, D6, D7, D4, D3, D2).
+      Channel 7 Mesin Air dan 8 Kipas Angin masih cadangan, belum ada relay fisiknya.
+      DHT11 terhubung ke <b>D8 (GPIO15)</b>; pin ini adalah pin boot ESP8266, jadi bila Wemos gagal
+      menyala dengan sensor terpasang, pindahkan data DHT ke D1 dan ubah DHTPIN di program.
+      Status pada kartu relay berasal dari balasan Wemos, bukan sekadar klik tombol.
+    </div>
   </footer>
 </div>
 
@@ -522,11 +567,21 @@
   /* ---------------- Log aktivitas (maks 8) ---------------- */
   function log(msg, kind){
     var li = document.createElement("li");
-    if(kind) li.className = kind;
+    var classes = kind ? [kind] : [];
+    /* LED status relay: ON hijau menyala, OFF redup, kejadian lain netral. */
+    if(/\bON\b/.test(msg)) classes.push("is-on");
+    else if(/\bOFF\b/.test(msg)) classes.push("is-off");
+    li.className = classes.join(" ");
     var time = document.createElement("time");
     time.textContent = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     var span = document.createElement("span");
-    span.textContent = msg;
+    span.className = "msg";
+    var led = document.createElement("span");
+    led.className = "led";
+    led.setAttribute("aria-hidden", "true");
+    var text = document.createElement("span");
+    text.textContent = msg;
+    span.appendChild(led); span.appendChild(text);
     li.appendChild(time); li.appendChild(span);
     els.log.insertBefore(li, els.log.firstChild);
     while(els.log.children.length > 8) els.log.removeChild(els.log.lastChild);
@@ -899,7 +954,21 @@
     var pw = clone.querySelector("#cfgPassword");
     if(pw){ pw.removeAttribute("value"); pw.value = ""; pw.setAttribute("type", "password"); }
     var pwt = clone.querySelector("#pwToggle");
-    if(pwt) pwt.textContent = "Lihat";
+    if(pwt){
+      pwt.classList.remove("showing");
+      pwt.setAttribute("aria-pressed", "false");
+      pwt.setAttribute("aria-label", "Lihat password yang diketik");
+      pwt.setAttribute("title", "Lihat password");
+    }
+    [["#diagToggle","#diagBody","#diagHint"],["#footerToggle","#footerBody","#footerHint"]]
+      .forEach(function(ids){
+        var t = clone.querySelector(ids[0]);
+        var b = clone.querySelector(ids[1]);
+        var h = clone.querySelector(ids[2]);
+        if(t) t.setAttribute("aria-expanded", "false");
+        if(b) b.setAttribute("hidden", "");
+        if(h) h.textContent = "ketuk untuk menampilkan";
+      });
     var logEl = clone.querySelector("#activityLog");
     if(logEl) logEl.innerHTML = "";
     var empty = clone.querySelector("#logEmpty");
@@ -1149,10 +1218,25 @@
   els.pwToggle.addEventListener("click", function(){
     var show = els.password.type === "password";
     els.password.type = show ? "text" : "password";
-    els.pwToggle.textContent = show ? "Sembunyi" : "Lihat";
+    els.pwToggle.classList.toggle("showing", show);
+    els.pwToggle.setAttribute("aria-pressed", show ? "true" : "false");
     els.pwToggle.setAttribute("aria-label", show ? "Sembunyikan password" : "Lihat password yang diketik");
+    els.pwToggle.setAttribute("title", show ? "Sembunyikan password" : "Lihat password");
     els.password.focus();
   });
+  /* Panel yang bisa dilipat: Diagnostik Koneksi & Catatan perangkat. */
+  function bindCollapse(toggleId, bodyId, hintId){
+    var toggle = $(toggleId), body = $(bodyId), hint = $(hintId);
+    if(!toggle || !body) return;
+    toggle.addEventListener("click", function(){
+      var open = body.hidden;
+      body.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if(hint) hint.textContent = open ? "ketuk untuk menyembunyikan" : "ketuk untuk menampilkan";
+    });
+  }
+  bindCollapse("diagToggle", "diagBody", "diagHint");
+  bindCollapse("footerToggle", "footerBody", "footerHint");
   els.connectBtn.addEventListener("click", connect);
   els.disconnectBtn.addEventListener("click", disconnect);
   els.wsTestBtn.addEventListener("click", testWebSocket);
