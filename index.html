@@ -212,6 +212,23 @@
   .log li.is-off .msg{color:var(--muted)}
   .log li.is-off .led{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.30)}
   .log-note{color:var(--muted);font-size:12px;margin:-2px 0 4px;line-height:1.45}
+  .status-grid{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:0 18px}
+  .status-grid li{display:flex;align-items:center;gap:8px;min-width:0;
+    padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.10);
+    font-size:14.5px;line-height:1.35;font-weight:700}
+  .status-grid .led{width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+    background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.30)}
+  .status-grid .sname{min-width:0;overflow-wrap:break-word}
+  .status-grid .sstate{margin-left:auto;font-size:13px;letter-spacing:.04em}
+  .status-grid li.is-on{color:#8ff5b1}
+  .status-grid li.is-on .led{background:var(--green);border-color:rgba(255,255,255,.6);
+    box-shadow:0 0 9px var(--green),0 0 3px var(--green)}
+  .status-grid li.is-off{color:var(--muted)}
+  .status-grid li.reserve{opacity:.55}
+  @media (max-width:700px) and (orientation:portrait){
+    .status-grid{grid-template-columns:repeat(2,1fr);gap:0 14px}
+  }
   .log li:first-child time::after{content:" \2022 terbaru";color:#8ff5b1;font-weight:700}
   .log li:not(:first-child){opacity:.55}
   .log li.warn time{color:#ffd98a}
@@ -272,7 +289,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.8 ringkas</b></p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.9 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -428,9 +445,14 @@
 
   <div class="relay-grid" id="relayGrid" aria-label="Kartu relay"></div>
 
+  <section class="block glass" id="statusPanel" aria-label="Status Relay Sekarang">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>Status Relay Sekarang</h2>
+    <ul class="status-grid" id="statusGrid"></ul>
+  </section>
+
   <section class="block glass" id="activityPanel" aria-label="Detail Aktifitas Terakhir">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Detail Aktifitas Terakhir</h2>
-    <p class="log-note">Ini riwayat kejadian, bukan kondisi sekarang. Kondisi lampu saat ini lihat kartu relay di atas.</p>
+    <p class="log-note">Riwayat kejadian terakhir, yang paling baru di kiri atas.</p>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
   </section>
@@ -495,7 +517,8 @@
     humValue:$("humValue"), humNote:$("humNote"),
     fireValue:$("fireValue"), fireNote:$("fireNote"), fireAlert:$("fireAlert"),
     activeValue:$("activeValue"), costValue:$("costValue"), costNote:$("costNote"),
-    relayGrid:$("relayGrid"), log:$("activityLog"), logEmpty:$("logEmpty"),
+    relayGrid:$("relayGrid"), statusGrid:$("statusGrid"),
+    log:$("activityLog"), logEmpty:$("logEmpty"),
     diagLib:$("diagLib"), diagUrl:$("diagUrl"), diagUser:$("diagUser"),
     diagPw:$("diagPw"), diagStatus:$("diagStatus"), diagError:$("diagError"),
     wsTestBtn:$("wsTestBtn"), resetCfgBtn:$("resetCfgBtn"), downloadBtn:$("downloadBtn"),
@@ -513,6 +536,7 @@
   var relayState = {};               /* ch -> true/false/undefined(belum diketahui) */
   var pending = {};                  /* ch -> {target, timer} */
   var cardEls = {};
+  var statusEls = {};
 
   /* ---------------- Penyimpanan konfigurasi ---------------- */
   /* Kunci config diganti di V2.1 supaya isian lama yang mungkin salah
@@ -572,10 +596,9 @@
   function log(msg, kind){
     var li = document.createElement("li");
     var classes = kind ? [kind] : [];
-    /* LED kejadian relay: dinyalakan hijau, dimatikan redup, kejadian lain netral.
-       Kata kerja lampau dipakai supaya riwayat tidak dibaca sebagai kondisi sekarang. */
-    if(/dinyalakan$/.test(msg)) classes.push("is-on");
-    else if(/dimatikan$/.test(msg)) classes.push("is-off");
+    /* LED riwayat relay: ON hijau menyala, OFF redup, kejadian lain netral. */
+    if(/\bON\b/.test(msg)) classes.push("is-on");
+    else if(/\bOFF\b/.test(msg)) classes.push("is-off");
     li.className = classes.join(" ");
     var time = document.createElement("time");
     time.textContent = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -616,12 +639,27 @@
       }
       els.relayGrid.appendChild(btn);
       cardEls[r.ch] = btn;
+      var sli = document.createElement("li");
+      sli.innerHTML = '<span class="led" aria-hidden="true"></span>' +
+        '<span class="sname"></span><span class="sstate"></span>';
+      sli.querySelector(".sname").textContent = r.name;
+      els.statusGrid.appendChild(sli);
+      statusEls[r.ch] = sli;
       renderRelay(r);
     });
   }
   function renderRelay(r){
     var btn = cardEls[r.ch];
     var stateEl = btn.querySelector(".state");
+    var sli = statusEls[r.ch];
+    if(sli){
+      sli.className = !r.installed ? "reserve"
+        : relayState[r.ch] === true ? "is-on"
+        : relayState[r.ch] === false ? "is-off" : "";
+      sli.querySelector(".sstate").textContent = !r.installed ? "CADANGAN"
+        : relayState[r.ch] === true ? "ON"
+        : relayState[r.ch] === false ? "OFF" : "?";
+    }
     btn.classList.toggle("is-on", relayState[r.ch] === true);
     btn.classList.toggle("pending", !!pending[r.ch]);
     if(!r.installed){
@@ -813,7 +851,7 @@
       if(pending[ch]){ clearTimeout(pending[ch].timer); delete pending[ch]; }
       var r = RELAYS[ch-1];
       renderRelay(r); renderSummary();
-      if(changed) log(r.name + " " + (on ? "dinyalakan" : "dimatikan"), on ? "ok" : "");
+      if(changed) log(r.name + " " + (on ? "ON" : "OFF"), on ? "ok" : "");
       return;
     }
     if(topic === base + "/Suhu"){ handleSuhu(payload); return; }
