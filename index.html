@@ -211,6 +211,9 @@
     box-shadow:0 0 9px var(--green),0 0 3px var(--green)}
   .log li.is-off .msg{color:var(--muted)}
   .log li.is-off .led{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.30)}
+  .log-note{color:var(--muted);font-size:12px;margin:-2px 0 4px;line-height:1.45}
+  .log li:first-child time::after{content:" \2022 terbaru";color:#8ff5b1;font-weight:700}
+  .log li:not(:first-child){opacity:.55}
   .log li.warn time{color:#ffd98a}
   .log li.err time{color:#ffb3b3}
   .log li.ok time{color:#8ff5b1}
@@ -269,7 +272,7 @@
       </span>
       <div>
         <h1>Smart Arudam IoT</h1>
-        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.7 ringkas</b></p>
+        <p>Wemos D1 mini &middot; 6 relay &middot; DHT11 D8 &middot; <b>V2.8 ringkas</b></p>
       </div>
     </div>
     <div class="indicators">
@@ -427,6 +430,7 @@
 
   <section class="block glass" id="activityPanel" aria-label="Detail Aktifitas Terakhir">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>Detail Aktifitas Terakhir</h2>
+    <p class="log-note">Ini riwayat kejadian, bukan kondisi sekarang. Kondisi lampu saat ini lihat kartu relay di atas.</p>
     <ul class="log" id="activityLog" aria-live="polite"></ul>
     <p class="empty" id="logEmpty">Belum ada aktivitas. Hubungkan ke broker lewat Config untuk mulai.</p>
   </section>
@@ -568,9 +572,10 @@
   function log(msg, kind){
     var li = document.createElement("li");
     var classes = kind ? [kind] : [];
-    /* LED status relay: ON hijau menyala, OFF redup, kejadian lain netral. */
-    if(/\bON\b/.test(msg)) classes.push("is-on");
-    else if(/\bOFF\b/.test(msg)) classes.push("is-off");
+    /* LED kejadian relay: dinyalakan hijau, dimatikan redup, kejadian lain netral.
+       Kata kerja lampau dipakai supaya riwayat tidak dibaca sebagai kondisi sekarang. */
+    if(/dinyalakan$/.test(msg)) classes.push("is-on");
+    else if(/dimatikan$/.test(msg)) classes.push("is-off");
     li.className = classes.join(" ");
     var time = document.createElement("time");
     time.textContent = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -808,7 +813,7 @@
       if(pending[ch]){ clearTimeout(pending[ch].timer); delete pending[ch]; }
       var r = RELAYS[ch-1];
       renderRelay(r); renderSummary();
-      if(changed) log(r.name + " " + (on ? "ON" : "OFF"), on ? "ok" : "");
+      if(changed) log(r.name + " " + (on ? "dinyalakan" : "dimatikan"), on ? "ok" : "");
       return;
     }
     if(topic === base + "/Suhu"){ handleSuhu(payload); return; }
